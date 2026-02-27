@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechFix Uganda – Professional Phone Repair</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f8f8f4;
+    --accent: #00c896;
+    --accent2: #007a5e;
+    --gray: #6b6b6b;
+    --light: #f0f0ea;
+    --card: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(248,248,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.3rem;
+    color: var(--black); text-decoration: none;
+    letter-spacing: -0.5px;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.9rem; font-weight: 500;
+    color: var(--gray); text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--black); }
+
+  .nav-cta {
+    background: var(--black); color: var(--white);
+    padding: 0.6rem 1.4rem; border-radius: 50px;
+    font-size: 0.85rem; font-weight: 500;
+    text-decoration: none; transition: background 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--accent2); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 5% 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; top: -20%; right: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,200,150,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 1px; background: rgba(0,0,0,0.08);
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+
+  .hero-content { max-width: 680px; position: relative; z-index: 1; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(0,200,150,0.1); color: var(--accent2);
+    border: 1px solid rgba(0,200,150,0.3);
+    padding: 0.4rem 1rem; border-radius: 50px;
+    font-size: 0.8rem; font-weight: 500;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-badge::before {
+    content: '●'; font-size: 0.5rem;
+    animation: blink 1.5s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; } 50% { opacity: 0.3; }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: 800; line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 1.2rem;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  h1 em {
+    font-style: normal; color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem; color: var(--gray);
+    line-height: 1.7; max-width: 520px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--black); color: var(--white);
+    padding: 0.85rem 2rem; border-radius: 50px;
+    font-size: 0.95rem; font-weight: 500;
+    text-decoration: none; transition: all 0.2s;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+
+  .btn-secondary {
+    border: 1.5px solid rgba(0,0,0,0.15); color: var(--black);
+    padding: 0.85rem 2rem; border-radius: 50px;
+    font-size: 0.95rem; font-weight: 500;
+    text-decoration: none; transition: all 0.2s;
+    background: transparent;
+  }
+
+  .btn-secondary:hover { border-color: var(--black); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid rgba(0,0,0,0.08);
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem; font-weight: 800;
+    color: var(--black); line-height: 1;
+  }
+
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 0.8rem; color: var(--gray); margin-top: 0.3rem; }
+
+  /* FLOATING PHONE VISUAL */
+  .hero-visual {
+    position: absolute; right: 5%; top: 50%;
+    transform: translateY(-50%);
+    animation: fadeUp 0.8s 0.3s ease both, float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(-50%) translateY(0); }
+    50% { transform: translateY(-50%) translateY(-15px); }
+  }
+
+  .phone-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.06);
+    width: 280px;
+    position: relative;
+  }
+
+  .phone-icon {
+    font-size: 3.5rem; margin-bottom: 1rem; display: block;
+    text-align: center;
+  }
+
+  .phone-card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    text-align: center; margin-bottom: 1.5rem;
+  }
+
+  .repair-item {
+    display: flex; align-items: center; gap: 0.7rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--light);
+    font-size: 0.85rem;
+  }
+
+  .repair-item:last-child { border-bottom: none; }
+
+  .repair-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); flex-shrink: 0;
+  }
+
+  .repair-item span { color: var(--gray); font-size: 0.75rem; margin-left: auto; }
+
+  .badge-float {
+    position: absolute; top: -15px; right: -15px;
+    background: var(--accent); color: white;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem; font-weight: 700;
+    padding: 0.4rem 0.8rem; border-radius: 50px;
+    white-space: nowrap;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION SHARED */
+  section { padding: 6rem 5%; }
+
+  .section-tag {
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent2); margin-bottom: 0.8rem;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800; letter-spacing: -1.5px;
+    line-height: 1.1; margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    color: var(--gray); font-size: 1rem;
+    line-height: 1.7; max-width: 500px;
+    font-weight: 300; margin-bottom: 3rem;
+  }
+
+  /* SERVICES */
+  #services { background: var(--light); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s;
+    border: 1px solid rgba(0,0,0,0.06);
+    position: relative; overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: var(--accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-icon {
+    font-size: 2.2rem; margin-bottom: 1.2rem; display: block;
+  }
+
+  .service-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem; font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+
+  .service-desc {
+    font-size: 0.88rem; color: var(--gray);
+    line-height: 1.6; font-weight: 300;
+  }
+
+  .service-price {
+    margin-top: 1.2rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem; font-weight: 700;
+    color: var(--accent2);
+  }
+
+  /* WHY US */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+  }
+
+  .why-features { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .why-item {
+    display: flex; gap: 1.2rem; align-items: flex-start;
+  }
+
+  .why-icon-wrap {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: rgba(0,200,150,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+
+  .why-item-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem;
+  }
+
+  .why-item-desc {
+    font-size: 0.85rem; color: var(--gray);
+    line-height: 1.6; font-weight: 300;
+  }
+
+  .why-visual {
+    background: var(--black);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    color: var(--white);
+  }
+
+  .why-visual-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem; font-weight: 800;
+    margin-bottom: 2rem; line-height: 1.2;
+  }
+
+  .why-visual-title span { color: var(--accent); }
+
+  .steps { display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .step {
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+
+  .step-num {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    color: var(--accent);
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.85rem;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .step-text { font-size: 0.88rem; line-height: 1.6; color: rgba(255,255,255,0.8); }
+  .step-text strong { color: white; display: block; font-size: 0.92rem; }
+
+  /* TESTIMONIALS */
+  #testimonials { background: var(--light); }
+
+  .testi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .testi-card {
+    background: white; border-radius: 20px;
+    padding: 1.8rem;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .stars { color: #f5a623; font-size: 0.9rem; margin-bottom: 1rem; }
+
+  .testi-text {
+    font-size: 0.9rem; line-height: 1.7;
+    color: var(--black); margin-bottom: 1.2rem;
+    font-style: italic;
+  }
+
+  .testi-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem; font-weight: 700;
+  }
+
+  .testi-loc { font-size: 0.78rem; color: var(--gray); }
+
+  /* CONTACT */
+  #contact {
+    background: var(--black); color: var(--white);
+    text-align: center;
+  }
+
+  #contact h2 { color: var(--white); }
+  #contact .section-tag { color: var(--accent); }
+  #contact .section-sub { color: rgba(255,255,255,0.5); margin: 0 auto 3rem; }
+
+  .contact-cards {
+    display: flex; gap: 1.5rem;
+    justify-content: center; flex-wrap: wrap;
+    margin-bottom: 3rem;
+  }
+
+  .contact-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; padding: 1.5rem 2rem;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 0.5rem;
+    min-width: 180px;
+    transition: all 0.2s;
+  }
+
+  .contact-card:hover {
+    background: rgba(0,200,150,0.1);
+    border-color: rgba(0,200,150,0.3);
+  }
+
+  .contact-card-icon { font-size: 1.8rem; }
+
+  .contact-card-label {
+    font-size: 0.75rem; color: rgba(255,255,255,0.4);
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+
+  .contact-card-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem; font-weight: 700;
+    color: white;
+  }
+
+  .whatsapp-btn {
+    display: inline-flex; align-items: center; gap: 0.7rem;
+    background: #25D366; color: white;
+    padding: 1rem 2.5rem; border-radius: 50px;
+    font-size: 1rem; font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .whatsapp-btn:hover { background: #1db954; transform: translateY(-3px); box-shadow: 0 15px 30px rgba(37,211,102,0.3); }
+
+  /* FOOTER */
+  footer {
+    background: #050505;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 2rem 5%;
+    font-size: 0.82rem;
+  }
+
+  footer span { color: var(--accent); }
+
+  /* MOBILE */
+  @media (max-width: 900px) {
+    .hero-visual { display: none; }
+    .why-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .nav-links { display: none; }
+    .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 1rem 5%; }
+    .hero { padding: 7rem 5% 4rem; }
+    h1 { letter-spacing: -1.5px; }
+    .hero-btns { flex-direction: column; }
+    .btn-primary, .btn-secondary { text-align: center; justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">TechFix <span>Uganda</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Book Repair</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Open for repairs · Kajjansi, Uganda</div>
+    <h1>Your Phone,<br><em>Fixed Fast.</em></h1>
+    <p class="hero-sub">Professional phone repair you can trust. We fix screens, batteries, water damage, software issues and more — at fair prices, with same-day service.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="#contact">📱 Book a Repair</a>
+      <a class="btn-secondary" href="#services">View Services</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">500<span>+</span></div>
+        <div class="stat-label">Phones Repaired</div>
+      </div>
+      <div>
+        <div class="stat-num">24<span>hr</span></div>
+        <div class="stat-label">Turnaround Time</div>
+      </div>
+      <div>
+        <div class="stat-num">100<span>%</span></div>
+        <div class="stat-label">Satisfaction Rate</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="phone-card">
+      <div class="badge-float">✓ Same Day</div>
+      <span class="phone-icon">🔧</span>
+      <div class="phone-card-title">Quick Repairs</div>
+      <div class="repair-item"><div class="repair-dot"></div> Screen Replacement <span>From 30K</span></div>
+      <div class="repair-item"><div class="repair-dot"></div> Battery Replacement <span>From 20K</span></div>
+      <div class="repair-item"><div class="repair-dot"></div> Water Damage <span>From 25K</span></div>
+      <div class="repair-item"><div class="repair-dot"></div> Software/Unlock <span>From 15K</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-tag">What We Fix</div>
+  <h2>Our Services</h2>
+  <p class="section-sub">Every repair is done with care, quality parts, and full transparency on pricing before we start.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">📱</span>
+      <div class="service-name">Screen Replacement</div>
+      <div class="service-desc">Cracked or unresponsive screen? We replace displays for all major brands — Samsung, Tecno, iPhone, Infinix, and more using quality parts.</div>
+      <div class="service-price">Starting from 30,000 UGX</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🔋</span>
+      <div class="service-name">Battery Replacement</div>
+      <div class="service-desc">Phone dying too fast? We replace worn-out batteries so your phone lasts all day again. Fast swap, usually done in under 30 minutes.</div>
+      <div class="service-price">Starting from 20,000 UGX</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💧</span>
+      <div class="service-name">Water Damage Repair</div>
+      <div class="service-desc">Dropped your phone in water? Don't panic. Bring it in immediately — the sooner the better. We clean, dry, and restore water-damaged phones.</div>
+      <div class="service-price">Starting from 25,000 UGX</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">⚙️</span>
+      <div class="service-name">Software & Unlocking</div>
+      <div class="service-desc">Phone locked, frozen, or running slow? We handle software repairs, factory resets, OS updates, network unlocking and more.</div>
+      <div class="service-price">Starting from 15,000 UGX</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-grid">
+    <div>
+      <div class="section-tag">Why Choose Us</div>
+      <h2>Repair Done Right</h2>
+      <p class="section-sub">We're not just technicians — we're phone people who genuinely care about getting your device working perfectly.</p>
+      <div class="why-features">
+        <div class="why-item">
+          <div class="why-icon-wrap">⚡</div>
+          <div>
+            <div class="why-item-title">Same-Day Service</div>
+            <div class="why-item-desc">Most repairs completed within hours. We know you need your phone back fast.</div>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon-wrap">💯</div>
+          <div>
+            <div class="why-item-title">Quality Parts</div>
+            <div class="why-item-desc">We use tested, reliable parts for all repairs. No shortcuts that fail a week later.</div>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon-wrap">💰</div>
+          <div>
+            <div class="why-item-title">Fair & Transparent Pricing</div>
+            <div class="why-item-desc">We tell you the full cost before starting. No hidden charges. No surprises.</div>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon-wrap">🛡️</div>
+          <div>
+            <div class="why-item-title">Repair Warranty</div>
+            <div class="why-item-desc">All our repairs come with a warranty. If something isn't right, we fix it — no questions asked.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-visual">
+      <div class="why-visual-title">How It <span>Works</span></div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <strong>Contact Us</strong>
+            Reach us on WhatsApp or call. Describe the problem and get a free quote instantly.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <strong>Drop Off Your Phone</strong>
+            Bring your phone to us or we can arrange pickup in some areas around Kajjansi.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <strong>We Diagnose & Fix</strong>
+            We inspect your phone carefully, confirm the repair and cost with you, then get to work.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-text">
+            <strong>Pick Up & Pay</strong>
+            Your phone is ready — fully tested and working. Pay only when you're satisfied.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-tag">Customer Reviews</div>
+  <h2>What People Say</h2>
+  <p class="section-sub">Real customers, real results. We let our work speak for itself.</p>
+
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">"My Samsung screen was completely smashed. They fixed it in two hours and the screen looks brand new. Very professional and honest about pricing. Will come back for sure."</div>
+      <div class="testi-name">Sarah K.</div>
+      <div class="testi-loc">Kampala, Ntinda</div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">"I dropped my phone in water and panicked. TechFix saved it completely. They were fast, explained everything and charged me fairly. Highly recommend to anyone in Kampala."</div>
+      <div class="testi-name">Moses T.</div>
+      <div class="testi-loc">Kampala, Bukoto</div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">"Battery was dying after 2 hours. They replaced it quickly and now it lasts the whole day. Great service, very affordable. These guys really know what they are doing."</div>
+      <div class="testi-name">Aisha N.</div>
+      <div class="testi-loc">Kampala, Kisementi</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">Get In Touch</div>
+  <h2>Ready to Fix Your Phone?</h2>
+  <p class="section-sub">Contact us now for a free diagnosis and quote. We're available every day.</p>
+
+  <div class="contact-cards">
+    <div class="contact-card">
+      <div class="contact-card-icon">📍</div>
+      <div class="contact-card-label">Location</div>
+      <div class="contact-card-val">Kajjansi, Uganda</div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-card-icon">🕐</div>
+      <div class="contact-card-label">Working Hours</div>
+      <div class="contact-card-val">Mon–Sat 8am–7pm</div>
+    </div>
+    <div class="contact-card">
+      <div class="contact-card-icon">📞</div>
+      <div class="contact-card-label">Phone</div>
+      <div class="contact-card-val">+256 754 126 198</div>
+    </div>
+  </div>
+
+  <a class="whatsapp-btn" href="https://wa.me/256754126198?text=Hi%20TechFix%20Uganda!%20I%20need%20a%20phone%20repair." target="_blank">
+    💬 Chat on WhatsApp
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>TechFix Uganda</span>. Professional Phone Repair · Kajjansi, Uganda</p>
+</footer>
+
+</body>
+</html>
